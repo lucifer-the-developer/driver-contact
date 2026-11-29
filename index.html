@@ -96,7 +96,7 @@ p {
 
 <div class="container">
 
-    <!-- REASON SELECTION PAGE -->
+    <!-- REASON SELECTION -->
     <div id="reasonPage">
 
         <h1>🚗 Contact Me</h1>
@@ -129,7 +129,7 @@ p {
     <div id="contactPage">
 
         <h1>Contact Me</h1>
-        <p>You can contact me using one of the options below.</p>
+        <p>Please choose how you want to contact me.</p>
 
         <a class="contact-btn call" href="tel:0771434424">
             📞 Call Me
@@ -157,26 +157,22 @@ p {
 const phoneNumber = "0771434424";
 const whatsappNumber = "94771434424";
 
-let selectedReason = "";
-
 function selectReason(reason) {
 
-    selectedReason = reason;
+    // Message contains ONLY the selected reason
+    const message = reason;
 
-    // Reason is added only to the message
-    const message = "Hello Kasun, I am contacting you regarding: " + selectedReason;
-
-    // WhatsApp link
+    // WhatsApp message link
     document.getElementById("whatsappBtn").href =
         "https://wa.me/" + whatsappNumber +
         "?text=" + encodeURIComponent(message);
 
-    // SMS link
+    // SMS message link
     document.getElementById("smsBtn").href =
         "sms:" + phoneNumber +
         "?body=" + encodeURIComponent(message);
 
-    // Show contact page without displaying the reason
+    // Go to contact page
     document.getElementById("reasonPage").style.display = "none";
     document.getElementById("contactPage").style.display = "block";
 }
