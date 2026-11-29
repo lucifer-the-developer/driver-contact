@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Kasun Gayashan - Vehicle Contact</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(145deg,#020617,#0b1f3a,#06142b);
+}
+
+.card {
+  width: 100%;
+  max-width: 390px;
+  padding: 30px 22px;
+  text-align: center;
+  background: #0f2341;
+  border: 1px solid #24518a;
+  border-radius: 24px;
+  box-shadow: 0 0 35px #0070ff25;
+}
+
+.profile {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#2563eb,#06b6d4);
+  font-size: 27px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #60a5fa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 25px 0 8px;
+}
+
+.description {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.reason {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px 14px;
+  margin: 12px 0;
+  color: white;
+  background: #102f53;
+  border: 1px solid #24518a;
+  border-radius: 13px;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reason:active {
+  background: #1d4e89;
+}
+
+.arrow {
+  color: #60a5fa;
+  font-size: 20px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 17px;
+  margin: 14px 0;
+  border-radius: 13px;
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.contact-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.call {
+  background: linear-gradient(90deg,#2563eb,#0284c7);
+}
+
+.whatsapp {
+  background: #128C4A;
+}
+
+.message {
+  background: #475569;
+}
+
+.back {
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid #3b82f6;
+  color: #93c5fd;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 28px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- FIRST PAGE -->
+  <section id="reasonPage">
+
+    <div class="profile">KG</div>
+
+    <h1>Kasun Gayashan</h1>
+
+    <div class="subtitle">VEHICLE CONTACT PORTAL</div>
+
+    <h2>Why are you contacting me?</h2>
+
+    <p class="description">
+      Please select a reason below
+    </p>
+
+    <button class="reason" onclick="selectReason('Vehicle Blocking')">
+      <span>🚗 Vehicle Blocking</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="reason" onclick="selectReason('Parking Issue')">
+      <span>🅿️ Parking Issue</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="reason" onclick="selectReason('Vehicle Lights On')">
+      <span>💡 Vehicle Lights On</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="reason" onclick="selectReason('Vehicle Damage / Accident')">
+      <span>⚠️ Vehicle Damage / Accident</span>
+      <span class="arrow">›</span>
+    </button>
+
+    <button class="reason" onclick="selectReason('Other Reason')">
+      <span>ℹ️ Other Reason</span>
+      <span class="arrow">›</span>
+    </button>
+
+  </section>
+
+  <!-- SECOND PAGE -->
+  <section id="contactPage" class="hidden">
+
+    <div class="profile">KG</div>
+
+    <h1>Kasun Gayashan</h1>
+
+    <div class="subtitle">CONTACT OPTIONS</div>
+
+    <p class="description">
+      Selected reason:
+      <br>
+      <strong id="selectedReason" style="color:#60a5fa"></strong>
+    </p>
+
+    <a class="contact-btn call"
+       href="tel:0771434424">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+        19.79 19.79 0 0 1-8.63-3.07
+        19.5 19.5 0 0 1-6-6
+        A19.79 19.79 0 0 1 2.12 4.18
+        2 2 0 0 1 4.11 2h3a2 2 0 0 1
+        2 1.72c.12.96.36 1.9.7 2.8
+        a2 2 0 0 1-.45 2.11L8.09 9.91
+        a16 16 0 0 0 6 6l1.27-1.27
+        a2 2 0 0 1 2.11-.45
+        c.9.34 1.84.58 2.8.7
+        A2 2 0 0 1 22 16.92z"/>
+      </svg>
+
+      Call Me
+    </a>
+
+    <a class="contact-btn whatsapp"
+       id="whatsappBtn"
+       href="#"
+       target="_blank">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+        8.5 8.5 0 0 1-4-.9L3 21l1.9-5.5
+        a8.5 8.5 0 1 1 16.1-4z"/>
+        <path d="M9 9a6 6 0 0 0 6 6"/>
+      </svg>
+
+      WhatsApp Me
+    </a>
+
+    <a class="contact-btn message"
+       id="messageBtn"
+       href="#">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5
+        8.5 8.5 0 0 1-4-.9L3 21l1.9-5.5
+        a8.5 8.5 0 1 1 16.1-4z"/>
+        <path d="M8 12h.01M12 12h.01M16 12h.01"/>
+      </svg>
+
+      Message Me
+    </a>
+
+    <button class="back" onclick="goBack()">
+      ← Back
+    </button>
+
+  </section>
+
+  <footer>
+    © 2026 Kasun Gayashan
+  </footer>
+
+</div>
+
+<script>
+let currentReason = "";
+
+function selectReason(reason) {
+
+  currentReason = reason;
+
+  document.getElementById("selectedReason")
+    .textContent = reason;
+
+  const message =
+    "Hello Kasun, I am contacting you regarding: " + reason + ".";
+
+  document.getElementById("whatsappBtn").href =
+    "https://wa.me/94771434424?text=" +
+    encodeURIComponent(message);
+
+  document.getElementById("messageBtn").href =
+    "sms:0771434424?body=" +
+    encodeURIComponent(message);
+
+  document.getElementById("reasonPage")
+    .classList.add("hidden");
+
+  document.getElementById("contactPage")
+    .classList.remove("hidden");
+}
+
+function goBack() {
+  document.getElementById("contactPage")
+    .classList.add("hidden");
+
+  document.getElementById("reasonPage")
+    .classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
