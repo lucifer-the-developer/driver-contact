@@ -1,139 +1,420 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>Contact Driver</title>
-  <style>
-    :root {
-      --bg: #071426;
-      --card: #10243d;
-      --card2: #142c49;
-      --text: #f4f7fb;
-      --muted: #a9b8ca;
-      --blue: #2f80ed;
-      --green: #20bd75;
-      --line: rgba(255,255,255,.10);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 24px 16px;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at top, #17385c 0, var(--bg) 58%);
-      color: var(--text); font-family: Arial, Helvetica, sans-serif;
-    }
-    .app { width: 100%; max-width: 430px; }
-    .panel {
-      background: linear-gradient(160deg, rgba(20,44,73,.98), rgba(10,27,47,.98));
-      border: 1px solid var(--line); border-radius: 25px;
-      padding: 28px 22px; box-shadow: 0 22px 65px rgba(0,0,0,.35);
-    }
-    .screen { display: none; }
-    .screen.active { display: block; animation: appear .22s ease-out; }
-    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
-    .brand { text-align: center; margin-bottom: 25px; }
-    .logo {
-      width: 104px; height: 104px; margin: 0 auto 17px; border-radius: 27px;
-      display: grid; place-items: center; background: linear-gradient(145deg, #2f80ed, #174b91);
-      border: 1px solid rgba(255,255,255,.22); box-shadow: 0 12px 28px rgba(47,128,237,.25);
-      font-size: 35px; font-weight: 800; letter-spacing: -2px; color: white;
-    }
-    h1 { font-size: 27px; margin: 0 0 8px; text-align: center; letter-spacing: .2px; }
-    h2 { font-size: 22px; margin: 0 0 9px; text-align: center; }
-    .subtitle { color: var(--muted); text-align: center; line-height: 1.5; margin: 0 0 24px; font-size: 14px; }
-    .btn {
-      border: 0; border-radius: 15px; min-height: 56px; width: 100%;
-      padding: 15px 18px; display: flex; align-items: center; justify-content: center; gap: 11px;
-      color: white; text-decoration: none; font-size: 16px; font-weight: 700;
-      cursor: pointer; margin-top: 12px; transition: transform .12s, filter .12s;
-    }
-    .btn:active { transform: scale(.985); filter: brightness(.95); }
-    .primary { background: linear-gradient(135deg, #3489f5, #2469c7); }
-    .message { background: #2878d0; }
-    .whatsapp { background: #159b61; }
-    .call { background: #34465e; }
-    .reason {
-      width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 14px;
-      background: rgba(255,255,255,.045); color: var(--text); padding: 16px;
-      margin-top: 10px; font-size: 15px; cursor: pointer;
-    }
-    .reason:active { background: rgba(47,128,237,.22); }
-    .back {
-      background: transparent; border: 1px solid var(--line); color: var(--muted);
-      border-radius: 12px; padding: 11px 15px; cursor: pointer; font-size: 14px; margin-bottom: 20px;
-    }
-    .small-note { color: var(--muted); text-align: center; font-size: 12px; margin-top: 20px; }
-    .icon { font-size: 20px; line-height: 1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Driver Contact</title>
+
+<style>
+:root {
+  --bg:#071426;
+  --card:#10243d;
+  --text:#f4f7fb;
+  --muted:#a9b8ca;
+  --blue:#2f80ed;
+  --line:rgba(255,255,255,.10);
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:24px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at top,#17385c 0,var(--bg) 58%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+.app { width:100%; max-width:430px; }
+
+.panel {
+  background:linear-gradient(160deg,#142c49,#0a1b2f);
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:28px 22px;
+  box-shadow:0 22px 65px rgba(0,0,0,.35);
+}
+
+.screen { display:none; }
+.screen.active { display:block; }
+
+.brand {
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.logo {
+  width:104px;
+  height:104px;
+  margin:0 auto 17px;
+  border-radius:27px;
+  display:grid;
+  place-items:center;
+  background:var(--blue);
+  overflow:hidden;
+  font-size:35px;
+  font-weight:800;
+  color:white;
+}
+
+.logo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+h1,h2 { text-align:center; }
+h1 { font-size:27px; }
+h2 { font-size:22px; }
+
+.subtitle {
+  color:var(--muted);
+  text-align:center;
+  line-height:1.5;
+  font-size:14px;
+  margin-bottom:24px;
+}
+
+.btn {
+  border:0;
+  border-radius:15px;
+  min-height:56px;
+  width:100%;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+.primary { background:var(--blue); }
+.message { background:#2878d0; }
+.whatsapp { background:#159b61; }
+.call { background:#34465e; }
+
+.reason {
+  width:100%;
+  text-align:left;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+  color:var(--text);
+  padding:16px;
+  margin-top:10px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.back {
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--muted);
+  border-radius:12px;
+  padding:11px 15px;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+.field {
+  margin:15px 0;
+}
+
+.field label {
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.field input {
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#071426;
+  color:white;
+  font-size:15px;
+}
+
+.field input[type=color] {
+  height:48px;
+  padding:4px;
+}
+
+.preview {
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:18px;
+  margin-top:20px;
+  text-align:center;
+}
+
+.status {
+  color:#20bd75;
+  text-align:center;
+  font-size:13px;
+  margin-top:12px;
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <div class="panel">
-      <!-- PAGE 1: Logo + Contact Driver -->
-      <section id="home" class="screen active">
-        <div class="brand">
-          <div class="logo" aria-label="KG logo">KG</div>
-          <h1>Contact Driver</h1>
-          <p class="subtitle">Kasun Gayashan</p>
-        </div>
-        <button class="btn primary" onclick="showScreen('methods')">
-          <span class="icon">✉</span> Contact
-        </button>
-      </section>
+<main class="app">
+<div class="panel">
 
-      <!-- PAGE 2: Contact method -->
-      <section id="methods" class="screen">
-        <button class="back" onclick="showScreen('home')">← Back</button>
-        <h2>Contact Method</h2>
-        <p class="subtitle">How would you like to contact the driver?</p>
-        <button class="btn message" onclick="chooseMethod('sms')"><span class="icon">📩</span> Message</button>
-        <button class="btn whatsapp" onclick="chooseMethod('whatsapp')"><span class="icon">💬</span> WhatsApp</button>
-        <a class="btn call" href="tel:+94771434424"><span class="icon">☎</span> Call</a>
-      </section>
+<!-- HOME PAGE -->
+<section id="home" class="screen">
+  <div class="brand">
+    <div class="logo" id="mainLogo">DC</div>
+    <h1 id="driverName">Driver Contact</h1>
+  </div>
 
-      <!-- PAGE 3: Reason selection (Message / WhatsApp only) -->
-      <section id="reasons" class="screen">
-        <button class="back" onclick="showScreen('methods')">← Back</button>
-        <h2>Select Reason</h2>
-        <p class="subtitle">Please select why you are contacting the driver.</p>
-        <button class="reason" onclick="sendReason('Traffic')">🚦 &nbsp; Traffic</button>
-        <button class="reason" onclick="sendReason('Accident')">⚠️ &nbsp; Accident</button>
-        <button class="reason" onclick="sendReason('Vehicle Blocking')">🚗 &nbsp; Vehicle Blocking</button>
-        <button class="reason" onclick="sendReason('Parking Issue')">🅿️ &nbsp; Parking Issue</button>
-        <button class="reason" onclick="sendReason('Vehicle Lights On')">💡 &nbsp; Vehicle Lights On</button>
-        <button class="reason" onclick="sendReason('Vehicle Damage / Accident')">🚘 &nbsp; Vehicle Damage / Accident</button>
-        <button class="reason" onclick="sendReason('Other Reason')">✉️ &nbsp; Other Reason</button>
-      </section>
-    </div>
-  </main>
+  <button class="btn primary" onclick="showScreen('methods')">
+    ✉ Contact
+  </button>
+</section>
 
-  <script>
-    const PHONE_INTERNATIONAL = '94771434424';
-    const PHONE_LOCAL = '0771434424';
-    let selectedMethod = 'sms';
+<!-- CONTACT METHODS -->
+<section id="methods" class="screen">
+  <button class="back" onclick="showScreen('home')">← Back</button>
+  <h2>Contact Method</h2>
+  <p class="subtitle">How would you like to contact the driver?</p>
 
-    function showScreen(screenId) {
-      document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
-      document.getElementById(screenId).classList.add('active');
-    }
+  <button class="btn message" onclick="chooseMethod('sms')">
+    📩 Message
+  </button>
 
-    function chooseMethod(method) {
-      selectedMethod = method;
-      showScreen('reasons');
-    }
+  <button class="btn whatsapp" onclick="chooseMethod('whatsapp')">
+    💬 WhatsApp
+  </button>
 
-    function sendReason(reason) {
-      const message = `Hello Kasun, I am contacting you regarding: ${reason}.`;
-      if (selectedMethod === 'whatsapp') {
-        const url = `https://wa.me/${PHONE_INTERNATIONAL}?text=${encodeURIComponent(message)}`;
-        window.location.href = url;
-      } else {
-        const separator = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-        const url = `sms:+${PHONE_INTERNATIONAL}${separator}body=${encodeURIComponent(message)}`;
-        window.location.href = url;
-      }
-    }
-  </script>
+  <a class="btn call" id="callButton" href="tel:+94771434424">
+    ☎ Call
+  </a>
+</section>
+
+<!-- REASONS -->
+<section id="reasons" class="screen">
+  <button class="back" onclick="showScreen('methods')">← Back</button>
+  <h2>Select Reason</h2>
+  <p class="subtitle">Please select why you are contacting the driver.</p>
+
+  <button class="reason" onclick="sendReason('Traffic')">🚦 Traffic</button>
+  <button class="reason" onclick="sendReason('Accident')">⚠️ Accident</button>
+  <button class="reason" onclick="sendReason('Vehicle Blocking')">🚗 Vehicle Blocking</button>
+  <button class="reason" onclick="sendReason('Parking Issue')">🅿️ Parking Issue</button>
+  <button class="reason" onclick="sendReason('Vehicle Lights On')">💡 Vehicle Lights On</button>
+  <button class="reason" onclick="sendReason('Vehicle Damage / Accident')">🚘 Vehicle Damage / Accident</button>
+  <button class="reason" onclick="sendReason('Other Reason')">✉️ Other Reason</button>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="admin" class="screen">
+  <h2>Customize Dashboard</h2>
+  <p class="subtitle">Customize your Driver Contact page</p>
+
+  <div class="field">
+    <label>Driver Name</label>
+    <input id="nameInput" type="text" placeholder="Enter driver name">
+  </div>
+
+  <div class="field">
+    <label>Contact Number</label>
+    <input id="phoneInput" type="tel" placeholder="0771234567">
+  </div>
+
+  <div class="field">
+    <label>Upload Logo</label>
+    <input id="logoInput" type="file" accept="image/*">
+  </div>
+
+  <div class="field">
+    <label>Theme Color</label>
+    <input id="colorInput" type="color" value="#2f80ed">
+  </div>
+
+  <button class="btn primary" onclick="updatePreview()">
+    Live Preview
+  </button>
+
+  <div class="preview">
+    <h3>Preview</h3>
+    <div class="logo" id="previewLogo">DC</div>
+    <h2 id="previewName">Driver Contact</h2>
+    <button class="btn primary" id="previewButton">Contact</button>
+  </div>
+
+  <button class="btn primary" onclick="saveSettings()">
+    Save Changes
+  </button>
+
+  <button class="back" onclick="showScreen('home')">
+    View Website
+  </button>
+
+  <p id="saveStatus" class="status"></p>
+</section>
+
+</div>
+</main>
+
+<script>
+const DEFAULTS = {
+  name: "Driver Contact",
+  phone: "0771434424",
+  color: "#2f80ed",
+  logo: ""
+};
+
+let settings = loadSettings();
+let selectedMethod = "sms";
+
+function loadSettings() {
+  try {
+    return {
+      ...DEFAULTS,
+      ...JSON.parse(localStorage.getItem("driverSettings") || "{}")
+    };
+  } catch {
+    return {...DEFAULTS};
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
+}
+
+function applySettings() {
+  document.documentElement.style.setProperty(
+    "--blue", settings.color
+  );
+
+  document.getElementById("driverName").textContent = settings.name;
+
+  const mainLogo = document.getElementById("mainLogo");
+  mainLogo.innerHTML = settings.logo
+    ? `<img src="${settings.logo}" alt="Driver logo">`
+    : "DC";
+
+  document.getElementById("callButton").href =
+    "tel:" + normalizePhone(settings.phone);
+
+  document.getElementById("nameInput").value = settings.name;
+  document.getElementById("phoneInput").value = settings.phone;
+  document.getElementById("colorInput").value = settings.color;
+}
+
+function normalizePhone(phone) {
+  let number = phone.replace(/[^\d+]/g, "");
+  if (number.startsWith("0")) return "+94" + number.slice(1);
+  if (number.startsWith("94")) return "+" + number;
+  if (number.startsWith("+")) return number;
+  return "+" + number;
+}
+
+function chooseMethod(method) {
+  selectedMethod = method;
+  showScreen("reasons");
+}
+
+function sendReason(reason) {
+  const number = normalizePhone(settings.phone);
+  const international = number.replace("+", "");
+  const message =
+    `Hello ${settings.name}, I am contacting you regarding: ${reason}.`;
+
+  if (selectedMethod === "whatsapp") {
+    window.location.href =
+      `https://wa.me/${international}?text=${encodeURIComponent(message)}`;
+  } else {
+    const separator =
+      /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+
+    window.location.href =
+      `sms:${number}${separator}body=${encodeURIComponent(message)}`;
+  }
+}
+
+function updatePreview() {
+  const name = document.getElementById("nameInput").value.trim();
+  const phone = document.getElementById("phoneInput").value.trim();
+  const color = document.getElementById("colorInput").value;
+
+  settings.name = name || DEFAULTS.name;
+  settings.phone = phone || DEFAULTS.phone;
+  settings.color = color;
+
+  document.getElementById("previewName").textContent = settings.name;
+  document.getElementById("previewButton").style.background = color;
+
+  const previewLogo = document.getElementById("previewLogo");
+  previewLogo.style.background = color;
+  previewLogo.innerHTML = settings.logo
+    ? `<img src="${settings.logo}" alt="Logo preview">`
+    : "DC";
+}
+
+document.getElementById("logoInput").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 1024 * 1024) {
+    alert("Please choose an image smaller than 1 MB.");
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    settings.logo = reader.result;
+    updatePreview();
+  };
+  reader.readAsDataURL(file);
+});
+
+function saveSettings() {
+  updatePreview();
+
+  try {
+    localStorage.setItem("driverSettings", JSON.stringify(settings));
+    applySettings();
+    document.getElementById("saveStatus").textContent =
+      "Changes saved successfully!";
+  } catch (error) {
+    document.getElementById("saveStatus").textContent =
+      "Could not save. Try a smaller logo.";
+  }
+}
+
+// Open admin using ?admin=1
+if (new URLSearchParams(location.search).get("admin") === "1") {
+  showScreen("admin");
+} else {
+  showScreen("home");
+}
+
+applySettings();
+updatePreview();
+</script>
 </body>
 </html>
